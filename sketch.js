@@ -1284,9 +1284,7 @@ function dibujarPantallaNombre() {
 
 
   fill(
-    0,
-    255,
-    55
+    60, 180, 165
   );
 
 
@@ -1507,9 +1505,7 @@ function pantallaCreditos() {
   // ----------------------------------------------------------
 
   fill(
-    0,
-    255,
-    55
+    60, 180, 165
   );
 
 
@@ -1730,6 +1726,19 @@ if (
   motivoFin = "victoria";
 
   juegoTerminado = true;
+
+  if (
+    tablaPuntajes &&
+    nombreJugador
+  ) {
+
+    tablaPuntajes.registrarJugador(
+      nombreJugador,
+      puntuacion,
+      tiempoSobrevivido,
+      obtenerLugarActual()
+    );
+  }
 
   estado = 6;
 }
@@ -2287,6 +2296,24 @@ function verificarTransicionesCiudad() {
 
 
 // ============================================================
+// LUGAR ACTUAL PARA REGISTRO DE PARTIDA
+// ============================================================
+
+function obtenerLugarActual() {
+
+  if (escenaActual === 4) {
+    return "Casa";
+  }
+
+  if (escenaActual === 5) {
+    return "Oficina";
+  }
+
+  return "Ciudad";
+}
+
+
+// ============================================================
 // TERMINAR JUEGO
 // ============================================================
 
@@ -2329,7 +2356,8 @@ function terminarJuego() {
     tablaPuntajes.registrarJugador(
       nombreJugador,
       puntuacion,
-      tiempoSobrevivido
+      tiempoSobrevivido,
+      obtenerLugarActual()
     );
   }
 
@@ -2570,7 +2598,7 @@ text(
     115
   );
 
-  fill(0);
+  fill(28, 50, 90);
 
 rect(
   width / 2 - 130,
@@ -2624,9 +2652,7 @@ rect(
   // ----------------------------------------------------------
 
   fill(
-    0,
-    255,
-    55
+    60, 180, 165
   );
 
 
@@ -2657,9 +2683,7 @@ rect(
   // ----------------------------------------------------------
 
   fill(
-    0,
-    200,
-    255
+    70, 130, 180
   );
 
 
@@ -2672,7 +2696,7 @@ rect(
   );
 
 
-  fill(0);
+  fill(255);
 
 
   text(
@@ -2687,9 +2711,7 @@ rect(
   // ----------------------------------------------------------
 
   fill(
-    255,
-    30,
-    30
+    205, 100, 65
   );
 
 
@@ -2775,9 +2797,7 @@ function dibujarTablaPuntajes() {
   // ----------------------------------------------------------
 
   fill(
-    0,
-    255,
-    55
+    60, 180, 165
   );
 
 
@@ -3090,6 +3110,10 @@ if (
       mouseY >= 270 &&
       mouseY <= 310
     ) {
+
+      if (tablaPuntajes) {
+        tablaPuntajes.cargarDesdeServidor();
+      }
 
       estado = 8;
 
